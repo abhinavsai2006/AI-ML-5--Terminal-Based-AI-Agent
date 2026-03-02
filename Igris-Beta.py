@@ -24,7 +24,7 @@ from gtts import gTTS
 import _engine_trans_
 import serial
 import serial.tools.list_ports
-from skills import ALL_SKILLS, list_skills
+from system_control import system_control
 
 __temp__ = "__temp__voice__.mp3"
 
@@ -111,6 +111,15 @@ while True:
         save_memory(memory, MEMORY_FILE)  # Atomic save
         print("Igris: Fare thee well, Your Majesty Nandhan. I await my summons.")
         break
+    elif user_input.lower() == 'translate':
+        re = _engine_trans_.__start__engine__(input("Source Lang: "), input("Target Lnag: "), input("Sequence: "))
+        print(re)
+        continue
+
+    elif user_input.lower().startswith("system "):
+        action = user_input.lower().split(" ", 1)[1]
+        print(system_control(action))
+        continue
 
     elif user_input.lower() == 'translate':
         __transition__(mode='translate')
